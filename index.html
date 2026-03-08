@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E Ticaret Yönetim Paneli</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+    <!--SİDEBAR-->
+    <aside class="sidebar">
+        <h2>Admin Panel</h2>
+        <ul>
+            <li>Dashboard</li>
+            <li>Ürünler</li>
+            <li>Siparişler</li>
+            <li>Kategoriler</li>
+        </ul>
+    </aside>
+
+    <!--Ana Alan-->
+    <div class="main">
+
+        <!--Navbar-->
+        <header class="navbar">
+            <h3>Ürün Yönetimi</h3>
+            <input type="text" placeholder="Ürün Ara...">
+        </header>
+
+<!-- İçerik -->
+      <section class="content">
+        <div class="product-list">
+          <!-- Ürün kartları buraya gelecek -->
+        </div>
+      </section>
+
+      <section class="product-form">
+  <h3>Yeni Ürün Ekle</h3>
+  <form id="addProductForm">
+    <input type="text" id="name" placeholder="Ürün adı" required>
+    <input type="number" id="price" placeholder="Fiyat" required>
+    <input type="number" id="stock" placeholder="Stok" required>
+    <input type="text" id="category" placeholder="Kategori" required>
+    <button type="submit">Ürün Ekle</button>
+    <button onclick="editProduct('id')"></button>
+  </form>
+</section>
+<div id="urunListesi" class="urun-listesi"></div>
+<input type="text" id="urunAd">
+<input type="number" id="urunFiyat">
+<textarea id="urunAciklama"></textarea>
+<button onclick="guncelleUrun()">Kaydet</button>
+
+<div class="filtre-alani">
+
+  <!-- Arama -->
+  <input type="text" id="aramaInput" placeholder="Ürün ara...">
+
+  <!-- Kategori -->
+  <select id="kategoriFiltre">
+    <option value="">Tüm Kategoriler</option>
+    <option value="Elektronik">Elektronik</option>
+    <option value="Giyim">Giyim</option>
+    <option value="Kitap">Kitap</option>
+  </select>
+
+  <!-- Stok -->
+  <select id="stokFiltre">
+    <option value="">Tümü</option>
+    <option value="var">Stokta Var</option>
+    <option value="yok">Stokta Yok</option>
+  </select>
+
+  <!-- Fiyat -->
+  <select id="fiyatSirala">
+    <option value="">Sıralama</option>
+    <option value="artan">Fiyat Artan</option>
+    <option value="azalan">Fiyat Azalan</option>
+  </select>
+
+</div>
+
+<div id="urunListesi"></div>
+
+    </div>
+    <button id="temaToggle">🌙 Dark Mode</button>
+
+    <div class="istatistikler">
+
+  <div class="stat-kart">
+    <h3>Toplam Ürün</h3>
+    <p id="toplamUrun">0</p>
+  </div>
+
+  <div class="stat-kart">
+    <h3>Toplam Stok Değeri</h3>
+    <p id="stokDegeri">0 ₺</p>
+  </div>
+
+</div>
+
+<canvas id="urunGrafik" width="400" height="200"></canvas>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</div> 
+<script src="js/app.js"></script>
+</body>
+</html>
